@@ -8,6 +8,8 @@
 int main() {
     int exit = 0;
     char command[226];
+
+    // testing command
     
     do {
         printf("\n--> ");
