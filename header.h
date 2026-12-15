@@ -41,9 +41,17 @@ int eop(char pita[]);
 char *getcw();
 void inc(char pita[]);
 
+void sendResponse(char status[], char message[]);
+
 // SELECT Table
-void select_users();
-void select_skills();
 void select_languages();
 
+// Create Read Update Delete Users Table
+void select_users();
 void insert_users(record_users user);
+void update_users(record_users user);
+void delete_users(char nik[]);
+
+// Create Read Update Delete Skills Table
+void select_skills();
+void insert_skills(record_table skill);

@@ -53,13 +53,76 @@ int main() {
                                     inc(command);
                                     if (eop(command) == 1) {
                                         insert_users(user);
+                                        command[0] = '\0';
+                                    } else {
+                                        sendResponse("error", "perbaiki command anda!");
+                                        
                                     }
                                 }
                             }
                         }
                     }
                 }
-                // scanf("%s %s %d %s %s", user.nik, user.name, &user.age, user.id_skill, user.id_lang);
+                
+            } else if (!strcmp(getcw(), "skills")) {
+                record_table skill;
+                if (eop(command) == 0) {
+                    inc(command);
+                    strcpy(skill.id, getcw());
+
+                    if (eop(command) == 0) {
+                        inc(command);
+                        strcpy(skill.name, getcw());
+
+                        inc(command);
+                        if (eop(command) == 1) {
+                            insert_skills(skill);
+                            command[0] = '\0';
+                        } else {
+                            sendResponse("error", "perbaiki command anda!");
+                        }
+                    }
+                }
+            } else if (!strcmp(getcw(), "languages")) {
+                select_languages();
+            } else {
+                printf("Table not found!\n");
+            }
+        } else if (!strcmp(getcw(), "UPDATE")) {
+            inc(command);
+            if (!strcmp(getcw(), "users")) {
+                record_users user;
+                if (eop(command) == 0) {
+                    inc(command);
+                    strcpy(user.nik, getcw());
+
+                    if (eop(command) == 0) {
+                        inc(command);
+                        strcpy(user.name, getcw());
+
+                        if (eop(command) == 0) {
+                            inc(command);
+                            strcpy(user.age, getcw());
+
+                            if (eop(command) == 0) {
+                                inc(command);
+                                strcpy(user.id_skill, getcw());
+
+                                if (eop(command) == 0) {
+                                    inc(command);
+                                    strcpy(user.id_lang, getcw());
+
+                                    inc(command);
+                                    if (eop(command) == 1) {
+                                        update_users(user);
+                                    } else {
+                                        sendResponse("error", "perbaiki command anda!");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 
             } else if (!strcmp(getcw(), "skills")) {
                 select_skills();
@@ -68,13 +131,27 @@ int main() {
             } else {
                 printf("Table not found!\n");
             }
+        } else if (!strcmp(getcw(), "DELETE")) {
+            inc(command);
+            if (!strcmp(getcw(), "users")) {
+                char nik[17];
+                if (eop(command) == 0) {
+                    inc(command);
+                    strcpy(nik, getcw());
+
+                    inc(command);
+                    if (eop(command) == 1) {
+                        delete_users(nik);
+                    } else {
+                        sendResponse("error", "perbaiki command anda!");
+                    }
+                }
+            }
         } else if (!strcmp(getcw(), "QUIT")) {
             exit = 1;
         } else {
-            printf("%s ", getcw());
             while (eop(command) == 0) {
                 inc(command);
-                printf("%s ", getcw());
             }
         }
     } while (exit == 0);

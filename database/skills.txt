@@ -1,4 +1,6 @@
 1 Desain
 2 coding
 3 Tidur
-$$ $$$
+4 Makan
+5 Makan
+$$$ $$$
