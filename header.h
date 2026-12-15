@@ -43,9 +43,6 @@ void inc(char pita[]);
 
 void sendResponse(char status[], char message[]);
 
-// SELECT Table
-void select_languages();
-
 // Create Read Update Delete Users Table
 void select_users();
 void insert_users(record_users user);
@@ -55,3 +52,13 @@ void delete_users(char nik[]);
 // Create Read Update Delete Skills Table
 void select_skills();
 void insert_skills(record_table skill);
+void update_skills(record_table skill);
+void delete_skills(char id[]);
+
+void select_languages();
+void insert_languages(record_table lang);
+void update_languages(record_table lang);
+void delete_languages(char id[]);
+
+void mergeTwoTable(char table[]);
+void mergeThreeTable();
