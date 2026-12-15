@@ -84,7 +84,24 @@ int main() {
                     }
                 }
             } else if (!strcmp(getcw(), "languages")) {
-                select_languages();
+                record_table lang;
+                if (eop(command) == 0) {
+                    inc(command);
+                    strcpy(lang.id, getcw());
+
+                    if (eop(command) == 0) {
+                        inc(command);
+                        strcpy(lang.name, getcw());
+
+                        inc(command);
+                        if (eop(command) == 1) {
+                            insert_languages(lang);
+                            command[0] = '\0';
+                        } else {
+                            sendResponse("error", "perbaiki command anda!");
+                        }
+                    }
+                }
             } else {
                 printf("Table not found!\n");
             }
@@ -125,9 +142,43 @@ int main() {
                 }
                 
             } else if (!strcmp(getcw(), "skills")) {
-                select_skills();
+                record_table skill;
+                if (eop(command) == 0) {
+                    inc(command);
+                    strcpy(skill.id, getcw());
+
+                    if (eop(command) == 0) {
+                        inc(command);
+                        strcpy(skill.name, getcw());
+
+                        inc(command);
+                        if (eop(command) == 1) {
+                            update_skills(skill);
+                            command[0] = '\0';
+                        } else {
+                            sendResponse("error", "perbaiki command anda!");
+                        }
+                    }
+                }
             } else if (!strcmp(getcw(), "languages")) {
-                select_languages();
+                record_table lang;
+                if (eop(command) == 0) {
+                    inc(command);
+                    strcpy(lang.id, getcw());
+
+                    if (eop(command) == 0) {
+                        inc(command);
+                        strcpy(lang.name, getcw());
+
+                        inc(command);
+                        if (eop(command) == 1) {
+                            update_languages(lang);
+                            command[0] = '\0';
+                        } else {
+                            sendResponse("error", "perbaiki command anda!");
+                        }
+                    }
+                }
             } else {
                 printf("Table not found!\n");
             }
@@ -146,9 +197,89 @@ int main() {
                         sendResponse("error", "perbaiki command anda!");
                     }
                 }
+            } else if (!strcmp(getcw(), "skills")) {
+                char id[21];
+                if (eop(command) == 0) {
+                    inc(command);
+                    strcpy(id, getcw());
+
+                    inc(command);
+                    if (eop(command) == 1) {
+                        delete_skills(id);
+                    } else {
+                        sendResponse("error", "perbaiki command anda!");
+                    }
+                }
+            } else if (!strcmp(getcw(), "languages")) {
+                char id[21];
+                if (eop(command) == 0) {
+                    inc(command);
+                    strcpy(id, getcw());
+
+                    inc(command);
+                    if (eop(command) == 1) {
+                        delete_languages(id);
+                    } else {
+                        sendResponse("error", "perbaiki command anda!");
+                    }
+                }
             }
         } else if (!strcmp(getcw(), "QUIT")) {
-            exit = 1;
+            inc(command);
+            if (eop(command) == 1) {
+                exit = 1;
+            }  else {
+                sendResponse("error", "tambahkan eop '$' pada akhir command anda!");
+            }
+        } else if (!strcmp(getcw(), "jangan")) {
+            inc(command);
+            if (!strcmp(getcw(), "lupa")) {
+                inc(command);
+                if (!strcmp(getcw(), "berkah")) {
+                    inc(command);
+                    if (!strcmp(getcw(), "dan")) {
+                        inc(command);
+                        if (!strcmp(getcw(), "bahagia")) {
+                            inc(command);   
+                            if (!strcmp(getcw(), "hari")) {
+                                inc(command);
+                                if (!strcmp(getcw(), "ini")) {
+                                    inc(command);
+                                    if (eop(command) == 1) {
+                                        exit = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else if (!strcmp(getcw(), "JOIN")) {
+            inc(command);
+            if (!strcmp(getcw(), "users")) {
+                inc(command);
+                if (!strcmp(getcw(), "skills")) {
+                    inc(command);
+                    if (!strcmp(getcw(), "languages")) {
+                        mergeThreeTable();
+                    } else if (eop(command) == 1) {
+                        if (eop(command) == 1) {
+                            mergeTwoTable("skills");
+                        }
+                    }
+                } else if (!strcmp(getcw(), "languages")) {
+                    inc(command);
+                    if (eop(command) == 1) {
+                        // mergeTwoTable
+                        mergeThreeTable();
+                    } else if (!strcmp(getcw(), "skills")) {
+                        inc(command);
+                        if (eop(command) == 1) {
+                            mergeTwoTable("languages");
+                        }
+                    }
+                }
+            } 
         } else {
             while (eop(command) == 0) {
                 inc(command);
@@ -157,6 +288,12 @@ int main() {
     } while (exit == 0);
     
     printf("Program Stopped\n");
+
+    printf("\n");
+    printf("Orang Gagal Banyak Alasan, Orang Sukses Banyak Strategi\n");
+    printf("Fendy, kamu hanya perlu tenang fokus dan bangun logic sendiri\n");
+    printf("Perjalanan masih panjang, ingat janji apa yang kamu ucap ketika keterima di prodi ini\n");
+    printf("Guud luck MasFen, bahagiakan dirimu, keluargamu, temanmu, dan lingkunganmu\n");
 
     return 0;
 }

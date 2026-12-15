@@ -5,38 +5,34 @@ Database: PT Cinta Masa Depan
 Tabel: Users, Skills, and Languange.
 
 Users:
-nik [int][pk] [must be 16 digit]
+nik [char][pk] [must be 16 digit]
 name [string]
-age [Int]
+age [char]
 id_skill [string][fk] 1, 2, 3, dst
-id_language [string][fk] ex. IND, EN, etc.
+id_lang [string][fk] ex. IND, EN, etc.
 
 Skills:
 id_skill [string] 1, 2, 3, dst
-skill_name [string] coding, design, eating, etc.
+name [string] coding, design, eating, etc.
 
 Languange:
-id_language [string] ex. IND, EN, etc.
-language_name [string] Indonesia, English, Germany, Korean, etc.
+id_lang [string] ex. IND, EN, etc.
+name [string] Indonesia, English, Germany, Korean, etc.
 
-Users
-Fendy 12 1 IND
-Rahmat 13 2 EN
-MasFen 14 3 KR
+Users [nik name age id_skill id_lang]
+123 Fendy 12 1 IND
+124 Rahmat 13 2 EN
+125 MasFen 14 3 KR
 
-Skills
+Skills [id name]
 1 Desain
 2 coding
 3 Tidur
 
-Language
+Language [id name]
 IND Indonesian
 EN English
 KR Korean
-
-Data Dummy
-string = $$$
-int = $$
 
 Query Database
 Create: INSERT xxx
@@ -65,4 +61,15 @@ bikin array of struct
 copy semua dan masukin ke struct, kemudian tambah data ke struct, setelah itu baru paste lagi semua data dari struct
 
 INSERT users 100 makspan 23 1 UK$
+
+SELECT skills$
 INSERT skills 4 Makan$
+UPDATE skills 1 Desainer$
+DELETE skills 5$
+
+INSERT languages UK English$
+UPDATE languages UK England$
+DELETE languages UK$
+
+Data Dummy: $$$
+EOP: $
