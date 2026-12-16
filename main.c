@@ -8,9 +8,10 @@
 int main() {
     int exit = 0;
     char command[226];
+    art();
     
     do {
-        printf("\n--> ");
+        printf(BLUE "\n--> " DEFAULT);
         scanf("%225[^\n]s", command);
         getchar();
 
@@ -18,13 +19,28 @@ int main() {
         if (!strcmp(getcw(), "SELECT")) {
             inc(command);
             if (!strcmp(getcw(), "users")) {
-                select_users();
+                if (eop(command) == 1) {
+                    select_users();
+                    command[0] = '\0';
+                } else {
+                    sendResponse("error", "fix your command!");
+                }
             } else if (!strcmp(getcw(), "skills")) {
-                select_skills();
+                if (eop(command) == 1) {
+                    select_skills();
+                    command[0] = '\0';
+                } else {
+                    sendResponse("error", "fix your command!");
+                }
             } else if (!strcmp(getcw(), "languages")) {
-                select_languages();
+                if (eop(command) == 1) {
+                    select_languages();
+                    command[0] = '\0';
+                } else {
+                    sendResponse("error", "fix your command!");
+                }
             } else {
-                printf("Table not found!\n");
+                sendResponse("error", "table not found!");
             }
         } else if (!strcmp(getcw(), "INSERT")) {
             inc(command);
@@ -55,13 +71,22 @@ int main() {
                                         insert_users(user);
                                         command[0] = '\0';
                                     } else {
-                                        sendResponse("error", "perbaiki command anda!");
-                                        
+                                        sendResponse("error", "fix your command!");
                                     }
+                                } else {
+                                    sendResponse("error", "fix your command!");
                                 }
+                            } else {
+                                sendResponse("error", "fix your command!");
                             }
+                        } else {
+                            sendResponse("error", "fix your command!");
                         }
+                    } else {
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
                 
             } else if (!strcmp(getcw(), "skills")) {
@@ -79,9 +104,13 @@ int main() {
                             insert_skills(skill);
                             command[0] = '\0';
                         } else {
-                            sendResponse("error", "perbaiki command anda!");
+                            sendResponse("error", "fix your command!");
                         }
+                    } else {
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
             } else if (!strcmp(getcw(), "languages")) {
                 record_table lang;
@@ -98,12 +127,16 @@ int main() {
                             insert_languages(lang);
                             command[0] = '\0';
                         } else {
-                            sendResponse("error", "perbaiki command anda!");
+                            sendResponse("error", "fix your command!");
                         }
+                    } else {
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
             } else {
-                printf("Table not found!\n");
+                sendResponse("error", "table not found!");
             }
         } else if (!strcmp(getcw(), "UPDATE")) {
             inc(command);
@@ -132,13 +165,24 @@ int main() {
                                     inc(command);
                                     if (eop(command) == 1) {
                                         update_users(user);
+                                        command[0] = '\0';
                                     } else {
-                                        sendResponse("error", "perbaiki command anda!");
+                                        sendResponse("error", "fix your command!");
                                     }
+                                } else {
+                                    sendResponse("error", "fix your command!");
                                 }
+                            } else {
+                                sendResponse("error", "fix your command!");
                             }
+                        } else {
+                            sendResponse("error", "fix your command!");
                         }
+                    } else {
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
                 
             } else if (!strcmp(getcw(), "skills")) {
@@ -156,9 +200,13 @@ int main() {
                             update_skills(skill);
                             command[0] = '\0';
                         } else {
-                            sendResponse("error", "perbaiki command anda!");
+                            sendResponse("error", "fix your command!");
                         }
+                    } else {
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
             } else if (!strcmp(getcw(), "languages")) {
                 record_table lang;
@@ -175,12 +223,16 @@ int main() {
                             update_languages(lang);
                             command[0] = '\0';
                         } else {
-                            sendResponse("error", "perbaiki command anda!");
+                            sendResponse("error", "fix your command!");
                         }
+                    } else {
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
             } else {
-                printf("Table not found!\n");
+                sendResponse("error", "table not found!");
             }
         } else if (!strcmp(getcw(), "DELETE")) {
             inc(command);
@@ -194,8 +246,10 @@ int main() {
                     if (eop(command) == 1) {
                         delete_users(nik);
                     } else {
-                        sendResponse("error", "perbaiki command anda!");
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
             } else if (!strcmp(getcw(), "skills")) {
                 char id[21];
@@ -206,9 +260,12 @@ int main() {
                     inc(command);
                     if (eop(command) == 1) {
                         delete_skills(id);
+                        id[0] = '\0';
                     } else {
-                        sendResponse("error", "perbaiki command anda!");
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
             } else if (!strcmp(getcw(), "languages")) {
                 char id[21];
@@ -219,10 +276,15 @@ int main() {
                     inc(command);
                     if (eop(command) == 1) {
                         delete_languages(id);
+                        id[0] = '\0';
                     } else {
-                        sendResponse("error", "perbaiki command anda!");
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
+            } else {
+                sendResponse("error", "table not found!");
             }
         } else if (!strcmp(getcw(), "QUIT")) {
             inc(command);
@@ -247,12 +309,26 @@ int main() {
                                     inc(command);
                                     if (eop(command) == 1) {
                                         exit = 1;
+                                    } else {
+                                        sendResponse("error", "fix your command!");
                                     }
+                                } else {
+                                    sendResponse("error", "fix your command!");
                                 }
+                            } else {
+                                sendResponse("error", "fix your command!");
                             }
+                        } else {
+                            sendResponse("error", "fix your command!");
                         }
+                    } else {
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
+            } else {
+                sendResponse("error", "fix your command!");
             }
         } else if (!strcmp(getcw(), "JOIN")) {
             inc(command);
@@ -265,7 +341,11 @@ int main() {
                     } else if (eop(command) == 1) {
                         if (eop(command) == 1) {
                             mergeTwoTable("skills");
+                        } else {
+                            sendResponse("error", "fix your command!");
                         }
+                    } else {
+                        sendResponse("error", "fix your command!");
                     }
                 } else if (!strcmp(getcw(), "languages")) {
                     inc(command);
@@ -276,24 +356,46 @@ int main() {
                         inc(command);
                         if (eop(command) == 1) {
                             mergeTwoTable("languages");
+                        } else {
+                            sendResponse("error", "fix your command!");
                         }
+                    } else {
+                        sendResponse("error", "fix your command!");
                     }
+                } else {
+                    sendResponse("error", "fix your command!");
                 }
-            } 
-        } else {
-            while (eop(command) == 0) {
-                inc(command);
+            } else {
+                sendResponse("error", "table not found!");
+                sendResponse("error", "The JOIN query must include the `users` table after the JOIN clause.");
             }
+        } else if (!strcmp(getcw(), "HELP")) {
+            if (eop(command) == 1) {
+                helper();
+                command[0] = '\0';
+            } else {
+                sendResponse("error", "fix your command!");
+            }
+        } else if (!strcmp(getcw(), "CLEAR")) {
+            if (eop(command) == 1) {
+                printf("\e[1;1H\e[2J");
+                art();
+                command[0] = '\0';
+            } else {
+                sendResponse("error", "fix your command!");
+            }
+        } else {
+            sendResponse("error", "Incorrect QUERY, 'HELP$' to show list of guides");
         }
     } while (exit == 0);
-    
+        
     printf("Program Stopped\n");
-
+    
     printf("\n");
     printf("Orang Gagal Banyak Alasan, Orang Sukses Banyak Strategi\n");
     printf("Fendy, kamu hanya perlu tenang fokus dan bangun logic sendiri\n");
     printf("Perjalanan masih panjang, ingat janji apa yang kamu ucap ketika keterima di prodi ini\n");
     printf("Guud luck MasFen, bahagiakan dirimu, keluargamu, temanmu, dan lingkunganmu\n");
-
+        
     return 0;
 }

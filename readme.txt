@@ -34,7 +34,7 @@ IND Indonesian
 EN English
 KR Korean
 
-Query Database
+Query Database (QUERY must be UPPERCASE)
 Create: INSERT xxx
 Read: SELECT xxx
 Update: UPDATE xxx
@@ -73,3 +73,8 @@ DELETE languages UK$
 
 Data Dummy: $$$
 EOP: $
+
+Test Case Error
+1. NIK not unique
+2. When INSERT data and id skill or id lang not found
+3. Incorrect QUERY such as 'select users$' when it should instead be 'SELECT users$'

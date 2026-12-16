@@ -53,16 +53,6 @@ void inc(char pita[]) {
     cw[wlen] = '\0';
 }
 
-void sendResponse(char status[], char message[]) {
-    if (!strcmp(status, "success")) {
-        printf("%s : %s\n", status, message);
-    } else if (!strcmp(status, "error")) {
-        printf("%s : %s\n", status, message);
-    } else {
-        printf("Parameter sendResponse tidak valid\n");
-    }
-}
-
 // SELECT users
 void select_users() {
     record_users user;
@@ -79,8 +69,12 @@ void select_users() {
 
 void insert_users(record_users user) {
     record_users tempUser[100];
+    record_table data;
     FILE *fTemp = fopen(URL_USER, "r");
+
     int unique = 1;
+    int isSkill = 0;
+    int isLang = 0;
     
     int i = 0;
     fscanf(fTemp, "%s %s %s %s %s", tempUser[i].nik, tempUser[i].name, tempUser[i].age, tempUser[i].id_skill, tempUser[i].id_lang);
@@ -95,7 +89,40 @@ void insert_users(record_users user) {
             fscanf(fTemp, "%s %s %s %s %s", tempUser[i].nik, tempUser[i].name, tempUser[i].age, tempUser[i].id_skill, tempUser[i].id_lang);
         }
     }
-    if (unique) {
+
+    // Check id skill in table skills (there is corelation or not)
+    FILE *fSkill = fopen(URL_SKILL, "r");
+    fscanf(fSkill, "%s %s", data.id, data.name);
+    while (strcmp(data.id, DUMMY_CHAR) != 0 && isSkill == 0) {
+        if (!strcmp(user.id_skill, data.id)) {
+            isSkill = 1;
+        }
+        fscanf(fSkill, "%s %s", data.id, data.name);
+    }
+    fclose(fSkill);
+
+    // Check id lang in table languages (there is corelation or not)
+    FILE *fLang = fopen(URL_LANG, "r");
+    fscanf(fLang, "%s %s", data.id, data.name);
+    while (strcmp(data.id, DUMMY_CHAR) != 0 && isLang == 0) {
+        if (!strcmp(user.id_lang, data.id)) {
+            isLang = 1;
+        }
+        fscanf(fLang, "%s %s", data.id, data.name);
+    }
+    fclose(fLang);
+
+    if (!unique) {
+        sendResponse("error", "NIK has already been used!");
+    }
+    if (!isSkill) {
+        sendResponse("error", "Skill ID not found!");
+    }
+    if (!isLang) {
+        sendResponse("error", "Lang ID not found!");
+    }
+
+    if (unique && isSkill && isLang) {
         FILE *fp = fopen(URL_USER, "w");
         for (int a = 0; a < i; a++) {
             fprintf(fp, "%s %s %s %s %s\n", tempUser[a].nik, tempUser[a].name, tempUser[a].age, tempUser[a].id_skill, tempUser[a].id_lang);
@@ -105,9 +132,8 @@ void insert_users(record_users user) {
         fprintf(fp, "%s %s %s %s %s\n", DUMMY_CHAR, DUMMY_CHAR, DUMMY_CHAR, DUMMY_CHAR, DUMMY_CHAR);
         
         fclose(fp);
-    } else {
-        sendResponse("error", "data nik sudah ada sebelumnya!");
     }
+    
     fclose(fTemp);
 }
 
@@ -495,3 +521,44 @@ void mergeThreeTable() {
     fclose(fp);
 }
 
+void sendResponse(char status[], char message[]) {
+    if (!strcmp(status, "success")) {
+        printf(GREEN "%s : %s\n" DEFAULT, status, message);
+    } else if (!strcmp(status, "error")) {
+        printf(RED "%s : %s\n" DEFAULT, status, message);
+    } else {
+        printf("Parameter sendResponse not valid\n");
+    }
+}
+
+void art() {
+    printf(BLUE "+=======================================+\n" DEFAULT);
+    printf(BLUE "|            DBMS By MasFen             |\n" DEFAULT);
+    printf(BLUE "+=======================================+\n" DEFAULT);
+    printf(YELLOW "# Type 'HELP$' (to show tutorial)\n" DEFAULT);
+}
+
+void helper() {
+    printf(BLUE "+=======================================+\n" DEFAULT);
+    printf(BLUE "|        TUTORIAL DBMS By MasFen        |\n" DEFAULT);
+    printf(BLUE "+=======================================+\n" DEFAULT);
+
+    printf(GREEN"CREATE: "DEFAULT);
+    printf("INSERT table_name xxx xxx xxx$\n");
+
+    printf(GREEN"READ: "DEFAULT);
+    printf("SELECT table_name$\n");
+
+    printf(GREEN"UPDATE: "DEFAULT);
+    printf("UPDATE table_name xxx xxx xxx$\n");
+
+    printf(GREEN"DELETE: "DEFAULT);
+    printf("DELETE table_name id$\n");
+
+    printf(GREEN"JOIN: "DEFAULT);
+    printf("JOIN users table1 table2(optional)\n");
+
+    printf("\n");
+    printf(YELLOW "DON'T FORGET SUFFIX/EOP '$'\n");
+    printf(BLUE "=========================================\n" DEFAULT);
+}
