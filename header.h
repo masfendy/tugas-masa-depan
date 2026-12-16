@@ -20,6 +20,13 @@ extern char cw[255];
 #define URL_LANG    "database/languages.txt"
 #define DUMMY_CHAR  "$$$"
 
+// Define Color
+#define DEFAULT     "\033[0m"
+#define RED         "\033[31m"
+#define GREEN       "\033[32m"
+#define YELLOW      "\033[33m"
+#define BLUE        "\033[34m"
+
 // Deklarasi Struct Users
 typedef struct {
     char nik[16]; // Primary Key
@@ -34,6 +41,9 @@ typedef struct {
     char id[21]; // String, Primary Key 
     char name[255]; // String
 } record_table;
+
+void art();
+void helper();
 
 // Mesin Kata
 void start(char pita[]);
