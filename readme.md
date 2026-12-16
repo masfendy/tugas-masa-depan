@@ -1,5 +1,5 @@
 # MY CAREER READINESS TRACKER
-Aplikasi DBMS sederhana menggunakan bahasa C dengan fitur utama CREATE, READ, UPDATE, DELETE, AND JOIN.
+Aplikasi DBMS sederhana menggunakan bahasa C dengan fitur utama CREATE, READ, UPDATE, DELETE, and JOIN.
 
 ![alt](image.png)
 
@@ -58,7 +58,7 @@ INSERT table_name nik name age id_skill id_lang$
 ```
 *EXAMPLE*
 ```bash
----> INSERT users 100 Fendy 15 1 IND$
+--> INSERT users 100 Fendy 15 1 IND$
 100 Fendy 15 1 IND
 ```
 
@@ -68,7 +68,7 @@ SELECT table_name$
 ```
 *EXAMPLE*
 ```bash
----> INSERT users$
+--> INSERT users$
 100 Fendy 15 1 IND
 101 Rahmat 25 2 EN
 ```
@@ -88,7 +88,7 @@ database/skills.txt
 
 *AFTER*
 ```bash
----> UPDATE skills 1 programming$
+--> UPDATE skills 1 programming$
 1 programming
 2 public_speaking
 3 swimming
@@ -106,12 +106,11 @@ EN English
 KR Korea
 JAW Jawa
 SUN Sunda
----> 
 ```
 
 *AFTER*
 ```bash
----> DELETE lang IND$
+--> DELETE lang IND$
 EN English
 KR Korea
 JAW Jawa
@@ -125,7 +124,7 @@ JOIN users table1 table2(optional)$
 ```
 *EXAMPLE*
 ```bash
----> JOIN users skills languagaes$
+--> JOIN users skills languagaes$
 100 Fendy 15 1 programming IND Indonesia
 101 Rahmat 25 2 public_speaking EN English
 ```
@@ -136,7 +135,7 @@ HELP$
 ```
 *EXAMPLE*
 ```bash
----> HELP$
+--> HELP$
 +=======================================+
 |        TUTORIAL DBMS By MasFen        |
 +=======================================+
@@ -177,3 +176,66 @@ Perjalanan masih panjang, ingat janji apa yang kamu ucap ketika keterima di prod
 Guud luck MasFen, bahagiakan dirimu, keluargamu, temanmu, dan lingkunganmu
 ```
 
+## ERROR QUERY
+### Case 1
+*Wrong table name*
+```javascript
+INSERT table_not_found$
+```
+
+*OUTPUT*
+```bash
+--> INSERT table_not_found$
+error : table not found!
+```
+
+### Case 2
+
+*Wrong command after table name*
+```javascript
+INSERT users makan$
+```
+
+*OUTPUT*
+```bash
+--> INSERT users makan$
+error : fix your command!
+```
+
+### Case 3
+
+*Wrong query (INSERT, UPDATE, DELETE, etc.)*
+```javascript
+INSERD
+```
+
+*OUTPUT*
+```bash
+--> INSERD
+error : Incorrect QUERY, 'HELP$' to show list of guides
+```
+
+### Case 4
+*Wrong structure JOIN query.*
+```javascript
+JOIN skills users$
+```
+
+```bash
+--> JOIN skills users$
+error : table not found!
+error : The JOIN query must include the `users` table after the JOIN clause.```
+````
+*The right JOIN query*
+```javascript
+JOIN users skills$
+JOIN users skills languages$
+JOIN users languages$
+JOIN users languages skills$
+```
+
+## Hatur Nuhun
+> Name: Fendy Rahmat\
+> Prodi: Ilmu Komputer FPMIPA UPI\
+
+> note: tanpa AI, menggunakan kepala sendiri, walau berantakan tapi bangga:)
